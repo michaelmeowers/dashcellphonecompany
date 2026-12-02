@@ -1,0 +1,130 @@
+Billing calculations 
+IF Messages <= 100 THEN
+    ExtraCharge = 0
+ELSE IF Messages <= 300 THEN
+    ExtraCharge = (Messages - 100) * 0.03
+ELSE
+    ExtraCharge = (200 * 0.03) + ((Messages - 300) * 0.02)
+END IF
+
+BillBeforeTax = 5 + ExtraCharge
+Tax = BillBeforeTax * 0.14
+BillAfterTax = BillBeforeTax + Tax
+
+customers bill
+START
+
+INPUT AreaCode
+INPUT PhoneNumber
+INPUT Messages
+
+WHILE Messages != -1
+
+    Calculate ExtraCharge
+
+    BillBeforeTax = 5 + ExtraCharge
+    Tax = BillBeforeTax * 0.14
+    BillAfterTax = BillBeforeTax + Tax
+
+    DISPLAY AreaCode
+    DISPLAY PhoneNumber
+    DISPLAY Messages
+    DISPLAY BillBeforeTax
+    DISPLAY BillAfterTax
+
+    INPUT AreaCode
+    INPUT PhoneNumber
+    INPUT Messages
+
+END WHILE
+
+END
+
+display customers who send more than 100 text
+START
+
+INPUT AreaCode, PhoneNumber, Messages
+
+WHILE Messages != -1
+
+    IF Messages > 100 THEN
+
+        Calculate ExtraCharge
+
+        BillBeforeTax = 5 + ExtraCharge
+        Tax = BillBeforeTax * 0.14
+        BillAfterTax = BillBeforeTax + Tax
+
+        DISPLAY AreaCode
+        DISPLAY PhoneNumber
+        DISPLAY Messages
+        DISPLAY BillBeforeTax
+        DISPLAY BillAfterTax
+
+    END IF
+
+    INPUT AreaCode, PhoneNumber, Messages
+
+END WHILE
+
+END
+
+display customers whose bill after taxes is over $10
+START
+
+INPUT AreaCode, PhoneNumber, Messages
+
+WHILE Messages != -1
+
+    Calculate ExtraCharge
+
+    BillBeforeTax = 5 + ExtraCharge
+    Tax = BillBeforeTax * 0.14
+    BillAfterTax = BillBeforeTax + Tax
+
+    IF BillAfterTax > 10 THEN
+
+        DISPLAY AreaCode
+        DISPLAY PhoneNumber
+        DISPLAY Messages
+        DISPLAY BillBeforeTax
+        DISPLAY BillAfterTax
+
+    END IF
+
+    INPUT AreaCode, PhoneNumber, Messages
+
+END WHILE
+
+END
+
+display customers from a specified area code
+START
+
+INPUT SelectedAreaCode
+
+INPUT AreaCode, PhoneNumber, Messages
+
+WHILE Messages != -1
+
+    IF AreaCode = SelectedAreaCode THEN
+
+        Calculate ExtraCharge
+
+        BillBeforeTax = 5 + ExtraCharge
+        Tax = BillBeforeTax * 0.14
+        BillAfterTax = BillBeforeTax + Tax
+
+        DISPLAY AreaCode
+        DISPLAY PhoneNumber
+        DISPLAY Messages
+        DISPLAY BillBeforeTax
+        DISPLAY BillAfterTax
+
+    END IF
+
+    INPUT AreaCode, PhoneNumber, Messages
+
+END WHILE
+
+END 
